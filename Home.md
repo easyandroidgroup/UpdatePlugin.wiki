@@ -30,7 +30,7 @@ UpdateConfig.getConfig()
             })
 ```
 
-- 在要进行检查更新的地方，使用UpdateBuilder类进行检查
+###启动更新
 
 ```
 // 可在任意线程进行调用
