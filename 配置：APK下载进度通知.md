@@ -15,7 +15,7 @@
 
 ###定制
 ```java
-public class DefaultNeedDownloadCreator implements DownloadCreator {
+public class Creator implements DownloadCreator {
     @Override
     public UpdateDownloadCB create(Update update,Activity activity) {
         // 当更新策略中的UpdateStrategy.isShowDownloadDialog为true时。在下载前会调用到此进行进度条通知容器创建。
