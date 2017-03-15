@@ -1,11 +1,12 @@
 欢迎使用UpdatePlugin自动更新框架
 
-###加入依赖：
+**加入依赖**
+
 LastestVersion= [ ![Download](https://api.bintray.com/packages/yjfnypeu/maven/UpdatePlugin/images/download.svg) ](https://bintray.com/yjfnypeu/maven/UpdatePlugin/_latestVersion)
 ```groovy
 compile "org.lzh.nonview.updateplugin:UpdatePlugin:$LastestVersion"
 ```
-###初始化配置：
+**初始化配置：**
 
 ```java
 // 建议在Application中进行配置。
@@ -30,7 +31,7 @@ UpdateConfig.getConfig()
             })
 ```
 
-###启动更新
+**启动更新**
 
 ```
 // 可在任意线程进行调用
