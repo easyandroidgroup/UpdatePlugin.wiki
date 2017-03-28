@@ -1,19 +1,19 @@
-###作用
+### 作用
 在进行APK下载的时候。获取下载进度进行显示。主要用于显示下载进度条
 
-###配置
+### 配置
 ```
 [UpdateConfig.getConfig()/UpdateBuilder.create()]
     .downloadCB(callback)
 ```
 
-###接口
+### 接口
 [UpdateDownloadCB](https://github.com/yjfnypeu/UpdatePlugin/blob/master/updatepluginlib/src/main/java/org/lzh/framework/updatepluginlib/callback/UpdateDownloadCB.java)
 
-###默认实现
+### 默认实现
 无
 
-###定制
+### 定制
 *此实现类主要用于给用户做轻提示通知。此处的通知不会影响到更新流程*
 ```java
 public class CallBack implements UpdateDownloadCB {
