@@ -1,19 +1,20 @@
-###作用
+### 作用
+
 在检查到有更新时。下载最新的apk文件。并通知下载进度。
 
-###配置
+### 配置
 ```
 [UpdateConfig.getConfig() / UpdateBuilder.create()]
     .downloadWorker(downloadWorker)
 ```
 
-###接口
+### 接口
 [DownloadWorker](https://github.com/yjfnypeu/UpdatePlugin/blob/master/updatepluginlib/src/main/java/org/lzh/framework/updatepluginlib/business/DownloadWorker.java)
 
-###默认实现
+### 默认实现
 [DefaultDownloadWorker](https://github.com/yjfnypeu/UpdatePlugin/blob/master/updatepluginlib/src/main/java/org/lzh/framework/updatepluginlib/business/DefaultDownloadWorker.java)
 
-###定制
+### 定制
 ```java
 public class Worker extends DownloadWorker {
 
