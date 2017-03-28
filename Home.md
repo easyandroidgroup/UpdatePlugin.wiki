@@ -13,8 +13,6 @@ compile "org.lzh.nonview.updateplugin:UpdatePlugin:$LastestVersion"
 // UpdateConfig为全局配置。当在其他页面中。使用UpdateBuilder进行检查更新时。
 // 对于没传的参数，会默认使用UpdateConfig中的全局配置
 UpdateConfig.getConfig()
-            // 必填：需尽早进行Application初始化操作。建议直接在Application进行初始化的时候进行框架初始化操作
-            .init(Application.this)
             // url 与 checkEntity方法可任选一种填写，且至少必填一种。
             // 数据更新接口数据，此时默认为使用GET请求
             .url(url)
