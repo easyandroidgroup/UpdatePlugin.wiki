@@ -1,19 +1,19 @@
-###作用
+### 作用
 在APK下载时，显示下载进度条通知
 
-###配置
+### 配置
 ```java
 [UpdateConfig.getConfig() / UpdateBuilder.create()]
     .downloadDialogCreator(creator)
 ```
 
-###接口
+### 接口
 [DownloadCreator](https://github.com/yjfnypeu/UpdatePlugin/blob/master/updatepluginlib/src/main/java/org/lzh/framework/updatepluginlib/creator/DownloadCreator.java)
 
-###默认实现
+### 默认实现
 [DefaultNeedDownloadCreator](https://github.com/yjfnypeu/UpdatePlugin/blob/master/updatepluginlib/src/main/java/org/lzh/framework/updatepluginlib/creator/DefaultNeedDownloadCreator.java)
 
-###定制
+### 定制
 ```java
 public class Creator implements DownloadCreator {
     @Override
