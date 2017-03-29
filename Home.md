@@ -4,7 +4,7 @@
 
 LastestVersion= [ ![Download](https://api.bintray.com/packages/yjfnypeu/maven/UpdatePlugin/images/download.svg) ](https://bintray.com/yjfnypeu/maven/UpdatePlugin/_latestVersion)
 ```groovy
-compile "org.lzh.nonview.updateplugin:UpdatePlugin:$LastestVersion"
+compile 'org.lzh.nonview.updateplugin:UpdatePlugin:2.1'
 ```
 **初始化配置：**
 
