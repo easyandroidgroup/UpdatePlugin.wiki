@@ -33,7 +33,7 @@ public class CallBack implements UpdateDownloadCB {
     }
 
     @Override
-    public void onUpdateError(int code, String errorMsg) {
+    public void onUpdateError(Throwable t) {
         // 下载更新包出错
     }
 }
