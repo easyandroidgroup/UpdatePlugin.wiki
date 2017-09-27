@@ -2,7 +2,7 @@
 
 **加入依赖**
 
-LastestVersion= [ ![Download](https://api.bintray.com/packages/yjfnypeu/maven/UpdatePlugin/images/download.svg) ](https://bintray.com/yjfnypeu/maven/UpdatePlugin/_latestVersion)
+LastestVersion= [![](https://jitpack.io/v/yjfnypeu/UpdatePlugin.svg)](https://jitpack.io/#yjfnypeu/UpdatePlugin)
 ```groovy
 compile "org.lzh.nonview.updateplugin:UpdatePlugin:$LastestVersion"
 ```
