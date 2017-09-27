@@ -4,7 +4,7 @@
 
 LastestVersion= [![](https://jitpack.io/v/yjfnypeu/UpdatePlugin.svg)](https://jitpack.io/#yjfnypeu/UpdatePlugin)
 ```groovy
-compile "org.lzh.nonview.updateplugin:UpdatePlugin:$LastestVersion"
+compile "com.github.yjfnypeu:UpdatePlugin:$LastestVersion"
 ```
 **初始化配置：**
 
