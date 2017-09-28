@@ -18,7 +18,7 @@
 public class CustomInstallStrategy implements InstallStrategy{
 
     @Override
-    public void install(Context context, String filename) {
+    public void install(Context context, String filename, Update update) {
         // 对apk文件filename执行安装操作
     }
 }
