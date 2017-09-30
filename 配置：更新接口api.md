@@ -4,6 +4,7 @@
 ### 配置
 ```
 [UpdateConfig.getConfig()/UpdateBuilder.create()]
+    // url与checkEntity二选一进行配置。
     .url(url)// 此方法代表使用GET请求
     .checkEntity(entity)// 或者传递api实体对象。默认支持url/method/params。
 ```
