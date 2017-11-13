@@ -22,8 +22,9 @@ public class Worker extends DownloadWorker {
   protected void download (String url, File target) throw Exception {
     // 参数url：下载的apk路径
     // 参数target: 需要将数据下载到的文件。由ApkFileCreator接口创建
-    // 在此进行下载任务。可在此使用别的网络框架进行下载通知。(需注意只能使用同步请求)
-    // 在下载过程当中。可通过super.sendUpdateProgress(offset, contentLength)进行进度通知
+    // 当使用的网络框架可以支持进度条通知时，调用sendDownloadProgress(long, long)触发进度条消息通知
+    // 当下载出现异常时。若使用的是同步请求。则无需理会，若使用的是异步请求。则需手动调用sendDownloadError(Throwable)
+    // 当下载任务执行完毕时：需手动调用sendDownloadComplete(File)通知用户并启动下一步任务
   }
 }
 ```
