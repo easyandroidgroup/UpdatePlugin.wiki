@@ -40,4 +40,4 @@ UpdateConfig.getConfig()
 UpdateBuilder.create().check();
 ```
 
-**首次使用的请先参考此处的[更新配置说明](https://github.com/yjfnypeu/UpdatePlugin/wiki/%E6%9B%B4%E6%96%B0%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E)**
+**首次使用的请先参考此处的[更新配置说明](https://github.com/yjfnypeu/UpdatePlugin/wiki/Configurations-Explains)**
