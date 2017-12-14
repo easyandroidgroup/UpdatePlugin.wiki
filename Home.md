@@ -8,6 +8,8 @@ LastestVersion= [![](https://jitpack.io/v/yjfnypeu/UpdatePlugin.svg)](https://ji
 compile "com.github.yjfnypeu:UpdatePlugin:$LastestVersion"
 ```
 
+查看更新日志：[更新日志](https://github.com/yjfnypeu/UpdatePlugin/releases)
+
 **初始化配置：**
 
 ```java
