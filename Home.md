@@ -41,3 +41,5 @@ UpdateBuilder.create().check();
 ```
 
 **首次使用的请先参考此处的[更新配置说明](https://github.com/yjfnypeu/UpdatePlugin/wiki/Configurations-Explains)**
+
+***使用时若遇到问题。可以考虑通过关键字UpdatePluginLog进行日志过滤。辅助定位问题。***
