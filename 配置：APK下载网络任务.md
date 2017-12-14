@@ -5,14 +5,17 @@
 ### 配置
 ```
 [UpdateConfig.getConfig() / UpdateBuilder.create()]
-    .downloadWorker(downloadWorker)
+    .setDownloadWorker(downloadWorker)
 ```
 
 ### 接口
-[DownloadWorker](https://github.com/yjfnypeu/UpdatePlugin/blob/master/updatepluginlib/src/main/java/org/lzh/framework/updatepluginlib/business/DownloadWorker.java)
+[DownloadWorker](https://github.com/yjfnypeu/UpdatePlugin/blob/master/updatepluginlib/src/main/java/org/lzh/framework/updatepluginlib/base/DownloadWorker.java)
 
 ### 默认实现
-[DefaultDownloadWorker](https://github.com/yjfnypeu/UpdatePlugin/blob/master/updatepluginlib/src/main/java/org/lzh/framework/updatepluginlib/business/DefaultDownloadWorker.java)
+[DefaultDownloadWorker](https://github.com/yjfnypeu/UpdatePlugin/blob/master/updatepluginlib/src/main/java/org/lzh/framework/updatepluginlib/impl/DefaultDownloadWorker.java)
+
+- 特性：
+    - 支持断点下载功能。
 
 ### 定制
 ```java
