@@ -17,11 +17,11 @@
 ```java
 public class Creator implements DownloadCreator {
     @Override
-    public UpdateDownloadCB create(Update update,Activity activity) {
+    public DownloadCallback create(Update update, Activity activity) {
         // 当更新策略中的UpdateStrategy.isShowDownloadDialog为true时。在下载前会调用到此进行进度条通知容器创建。
         // update: 更新数据实体类
         // activity: 当前顶层的Activity实例。
-        // 在此创建一个UpdateDownloadCB实例。下载时的进度会通知到此实例回调中来。然后即可对界面进行更新做进度显示操作。
+        // 在此创建一个DownloadCallback实例。下载时的进度会通知到此实例回调中来。然后即可对界面进行更新做进度显示操作。
     }
 }
 ```
