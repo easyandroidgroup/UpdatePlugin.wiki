@@ -8,14 +8,14 @@
 ```
 
 ### 接口
-[UpdateWorker](https://github.com/yjfnypeu/UpdatePlugin/blob/master/updatepluginlib/src/main/java/org/lzh/framework/updatepluginlib/base/CheckWorker.java)
+[CheckWorker](https://github.com/yjfnypeu/UpdatePlugin/blob/master/updatepluginlib/src/main/java/org/lzh/framework/updatepluginlib/base/CheckWorker.java)
 
 ### 默认实现
-[DefaultUpdateWorker](https://github.com/yjfnypeu/UpdatePlugin/blob/master/updatepluginlib/src/main/java/org/lzh/framework/updatepluginlib/impl/DefaultCheckWorker.java)
+[DefaultCheckWorker](https://github.com/yjfnypeu/UpdatePlugin/blob/master/updatepluginlib/src/main/java/org/lzh/framework/updatepluginlib/impl/DefaultCheckWorker.java)
 
 ### 定制
 ```java
-public class Worker extends UpdateWorker {
+public class Worker extends CheckWorker {
 
     @Override
     protected boolean useAsync() {
