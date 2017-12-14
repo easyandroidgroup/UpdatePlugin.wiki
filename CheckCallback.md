@@ -6,7 +6,7 @@
     .setCheckCallback(callback)
 
 ### 接口
-[UpdateCheckCB](https://github.com/yjfnypeu/UpdatePlugin/blob/master/updatepluginlib/src/main/java/org/lzh/framework/updatepluginlib/base/CheckCallback.java)
+[CheckCallback](https://github.com/yjfnypeu/UpdatePlugin/blob/master/updatepluginlib/src/main/java/org/lzh/framework/updatepluginlib/base/CheckCallback.java)
 
 ### 默认实现
 无
