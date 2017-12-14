@@ -4,7 +4,7 @@
 ### 配置
 ```
 [UpdateConfig.getConfig()/UpdateBuilder.create()]
-    .downloadCB(callback)
+    .setDownloadCallback(callback)
 ```
 
 ### 接口
