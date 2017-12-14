@@ -3,9 +3,11 @@
 **加入依赖**
 
 LastestVersion= [![](https://jitpack.io/v/yjfnypeu/UpdatePlugin.svg)](https://jitpack.io/#yjfnypeu/UpdatePlugin)
+
 ```groovy
 compile "com.github.yjfnypeu:UpdatePlugin:$LastestVersion"
 ```
+
 **初始化配置：**
 
 ```java
@@ -15,11 +17,11 @@ compile "com.github.yjfnypeu:UpdatePlugin:$LastestVersion"
 UpdateConfig.getConfig()
             // url 与 checkEntity方法可任选一种填写，且至少必填一种。
             // 数据更新接口数据，此时默认为使用GET请求
-            .url(url)
+            .setUrl(url)
             // 类似url方法。CheckEntity方法可填写url,params,method。可在此设置为使用post请求
-            .checkEntity(checkEntity)
+            .setCheckEntity(checkEntity)
             // 必填：用于从数据更新接口获取的数据response中。解析出Update实例。以便框架内部处理
-            .jsonParser(new UpdateParser() {
+            .setUpdateParser(new UpdateParser() {
                 @Override
                 public Update parse(String response) {
                     // 此处根据上面url接口返回的数据response进行update类组装。框架内部会使用此
