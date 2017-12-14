@@ -8,7 +8,7 @@
 ```
 
 ### 接口
-[UpdateDownloadCB](https://github.com/yjfnypeu/UpdatePlugin/blob/master/updatepluginlib/src/main/java/org/lzh/framework/updatepluginlib/base/DownloadCallback.java)
+[DownloadCallback](https://github.com/yjfnypeu/UpdatePlugin/blob/master/updatepluginlib/src/main/java/org/lzh/framework/updatepluginlib/base/DownloadCallback.java)
 
 ### 默认实现
 无
