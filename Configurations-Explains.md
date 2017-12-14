@@ -1,6 +1,12 @@
 ## 更新配置说明
 
-#### 更新配置的两种方式
+## 原理概述
+
+UpdatePlugin主要基于对整个更新流程的梳理，针对更新流程中可能的被用户需要定制的节点。提供对应的定制接口出来提供用户进行各种定制；
+
+为了方便用户直接使用，对于更新流程中非用户必须定制的接口。框架也对各个节点实现了一套自身默认的定制接口。做到拿来即用的。
+
+### 更新配置的两种方式
 
 UpdatePlugin的配置有两种配置方式。即分别通过UpdateConfig或者UpdateBuilder进行配置。
 
@@ -10,25 +16,63 @@ UpdatePlugin的配置有两种配置方式。即分别通过UpdateConfig或者Up
 
 2. UpdateBuilder为真正发起更新请求的入口类。当使用UpdateBuilder.create()传递空参数时。表示使用的基础配置为UpdateConfig.getConfig()。即使用默认配置。而若需要使用特殊的基础配置时。则需要将UpdateConfig.createConfig()创建的新的基础配置类实例。通过create()方法传入进行使用。
 
-#### 更新流程及配置
+### 定制最适合你的UpdatePlugin
 
-下方列出了从启动更新到更新完成的整套流程：
+上面提到了，本框架是基于对整个更新流程的梳理。同时也提供了大部分节点的默认定制实现。这里就对整个流程中可定制的节点进行统一说明。
 
-- [配置更新接口api](https://github.com/yjfnypeu/UpdatePlugin/wiki/%E9%85%8D%E7%BD%AE%EF%BC%9A%E6%9B%B4%E6%96%B0%E6%8E%A5%E5%8F%A3api)
-- 启动访问更新api网络任务：[配置：检查更新接口网络任务](https://github.com/yjfnypeu/UpdatePlugin/wiki/%E9%85%8D%E7%BD%AE%EF%BC%9A%E6%A3%80%E6%9F%A5%E6%9B%B4%E6%96%B0%E6%8E%A5%E5%8F%A3%E7%BD%91%E7%BB%9C%E4%BB%BB%E5%8A%A1)
-- 更新api返回数据解析。获取更新实体类:[配置：更新接口解析器
-](https://github.com/yjfnypeu/UpdatePlugin/wiki/%E9%85%8D%E7%BD%AE%EF%BC%9A%E6%9B%B4%E6%96%B0%E6%8E%A5%E5%8F%A3%E8%A7%A3%E6%9E%90%E5%99%A8)
-- 根据解析结果判断是否需要更新：[配置：更新检查器](https://github.com/yjfnypeu/UpdatePlugin/wiki/%E9%85%8D%E7%BD%AE%EF%BC%9A%E6%9B%B4%E6%96%B0%E6%A3%80%E6%9F%A5%E5%99%A8)
-- 当需要更新时，根据[更新策略](https://github.com/yjfnypeu/UpdatePlugin/wiki/%E9%85%8D%E7%BD%AE%EF%BC%9A%E6%9B%B4%E6%96%B0%E7%AD%96%E7%95%A5)判断是否需要[展示有新更新时的通知](https://github.com/yjfnypeu/UpdatePlugin/wiki/%E9%85%8D%E7%BD%AE%EF%BC%9A%E6%A3%80%E6%9F%A5%E5%88%B0%E6%9C%89%E6%9B%B4%E6%96%B0%E6%97%B6%E7%9A%84%E9%80%9A%E7%9F%A5)
-- 启动下载任务前，获取[下载APK缓存文件路径](https://github.com/yjfnypeu/UpdatePlugin/wiki/%E9%85%8D%E7%BD%AE%EF%BC%9Aapk%E7%BC%93%E5%AD%98%E6%96%87%E4%BB%B6%E8%B7%AF%E5%BE%84)，并对此文件进行[预检查](https://github.com/yjfnypeu/UpdatePlugin/wiki/%E9%85%8D%E7%BD%AE%EF%BC%9A%E5%AE%89%E8%A3%85%E5%8C%85%E6%A3%80%E6%9F%A5%E6%8E%A5%E5%8F%A3),判断是否是完好、有效的安装包。如果是。则跳过下载任务。
-- 启动下载任务：[配置：APK下载网络任务](https://github.com/yjfnypeu/UpdatePlugin/wiki/%E9%85%8D%E7%BD%AE%EF%BC%9AAPK%E4%B8%8B%E8%BD%BD%E7%BD%91%E7%BB%9C%E4%BB%BB%E5%8A%A1)
-- 启动下载任务同时根据[更新策略](https://github.com/yjfnypeu/UpdatePlugin/wiki/%E9%85%8D%E7%BD%AE%EF%BC%9A%E6%9B%B4%E6%96%B0%E7%AD%96%E7%95%A5)判断是否需要展示[下载进度通知](https://github.com/yjfnypeu/UpdatePlugin/wiki/%E9%85%8D%E7%BD%AE%EF%BC%9AAPK%E4%B8%8B%E8%BD%BD%E8%BF%9B%E5%BA%A6%E9%80%9A%E7%9F%A5)
-- 下载完成，根据[更新策略](https://github.com/yjfnypeu/UpdatePlugin/wiki/%E9%85%8D%E7%BD%AE%EF%BC%9A%E6%9B%B4%E6%96%B0%E7%AD%96%E7%95%A5)判断是否需要展示[下载完成后的通知提醒](https://github.com/yjfnypeu/UpdatePlugin/wiki/%E9%85%8D%E7%BD%AE%EF%BC%9A%E4%B8%8B%E8%BD%BD%E5%AE%8C%E6%88%90%E5%AE%89%E8%A3%85%E5%89%8D%E9%80%9A%E7%9F%A5)。
-- 确认安装。[进行apk安全检查](https://github.com/yjfnypeu/UpdatePlugin/wiki/%E9%85%8D%E7%BD%AE%EF%BC%9A%E5%AE%89%E8%A3%85%E5%8C%85%E6%A3%80%E6%9F%A5%E6%8E%A5%E5%8F%A3),检查通过再启动[安装器](https://github.com/yjfnypeu/UpdatePlugin/wiki/%E9%85%8D%E7%BD%AE%EF%BC%9Aapk%E5%AE%89%E8%A3%85%E5%99%A8)进行真正的安装操作。
+鉴于框架的此种结构特性，所以框架所提供的大量特性，其实主要都是通过各种默认定制实现所提供的。所以请注意下方各定制节点的***默认实现特性说明***。若有部分特性不需要的。可考虑自身进行定制来实现。
 
-于此同时。框架还提供两个更新回调接口:[更新api检查回调](https://github.com/yjfnypeu/UpdatePlugin/wiki/%E9%85%8D%E7%BD%AE%EF%BC%9A%E6%A3%80%E6%9F%A5%E6%9B%B4%E6%96%B0%E6%8E%A5%E5%8F%A3%E5%9B%9E%E8%B0%83%E9%80%9A%E7%9F%A5)与[下载任务回调通知](https://github.com/yjfnypeu/UpdatePlugin/wiki/%E9%85%8D%E7%BD%AE%EF%BC%9AAPK%E4%B8%8B%E8%BD%BD%E5%9B%9E%E8%B0%83%E7%9B%91%E5%90%AC)，用户可在对应的回调方法中做对应的适配操作。如日志打印、埋点追踪、后台更新任务定时重启操作等。
+- 网络任务
+	- [更新接口api网络访问任务](https://github.com/yjfnypeu/UpdatePlugin/wiki/CheckWorker)
+		- 作用：访问更新api接口。
+	- [文件下载任务](https://github.com/yjfnypeu/UpdatePlugin/wiki/DownloadWorker)
+		- 作用：执行apk文件下载任务。
+		- 默认实现特性：支持断点下载。
+- 回调通知
+	- [执行更新检查时的回调通知](https://github.com/yjfnypeu/UpdatePlugin/wiki/CheckCallback)
+		- 作用：更新检查状态通知
+	- [执行文件下载时的回调通知](https://github.com/yjfnypeu/UpdatePlugin/wiki/DownloadCallback)
+		- 作用：文件下载任务状态通知
+- 界面通知
+	- [有新版本需要下载时的通知提醒](https://github.com/yjfnypeu/UpdatePlugin/wiki/CheckNotifier)
+		- 作用：显示有新版本需要更新的通知
+	- [文件下载时进度通知提醒](https://github.com/yjfnypeu/UpdatePlugin/wiki/DownloadNotifier)
+		- 作用：显示文件下载进度通知
+	- [文件下载完成启动安装任务前的通知提醒](https://github.com/yjfnypeu/UpdatePlugin/wiki/InstallNotifier)
+		- 作用：显示文件安装提醒通知
+- 执行策略
+	- [更新策略](https://github.com/yjfnypeu/UpdatePlugin/wiki/UpdateStrategy)
+		- 作用：通过定制此策略，控制以上三处界面通知的展示逻辑。
+		- 默认实现特性：
+			- Wifi环境下，展示有新版本需要下载的更新与文件下载进度提醒通知
+			- 非Wifi换件下，只展示文件下载完成后启动安装任务前的通知提醒
+	- [安装策略](https://github.com/yjfnypeu/UpdatePlugin/wiki/InstallStrategy)
+		- 作用：安装策略，可通过定制此策略。满足各种环境下的安装需求。如热修复更新。插件化远程更新等。
+		- 默认实现特性：
+			- 适配Android 7.0安装方案
+			- 对强制更新逻辑进行适配：若为强制更新。启动安装任务后强制退出当前应用
+- 数据支持
+	- [更新接口api](https://github.com/yjfnypeu/UpdatePlugin/wiki/CheckEntity)
+		- 作用：指定用于进行版本检查的api接口
+	- [更新接口数据解析器](https://github.com/yjfnypeu/UpdatePlugin/wiki/UpdateParser)
+		- 作用：对更新api接口返回数据进行解析。解析出对应实例提供给框架内部进行判断使用
+	- [更新数据检查器](https://github.com/yjfnypeu/UpdatePlugin/wiki/UpdateChecker)
+		- 作用：通过对更新接口数据解析器所解析回来的数据进行检查，判断是否需要进行更新。
+		- 默认实现特性：
+			- 适配强制更新与忽略版本更新的检查逻辑。
+	- [文件创建器](https://github.com/yjfnypeu/UpdatePlugin/wiki/FileCreator)
+		- 作用：创建一个本地文件地址。用于文件下载使用
+	- [文件检查器](https://github.com/yjfnypeu/UpdatePlugin/wiki/FileChecker)
+		- 作用：对文件进行有效性验证。此检查器有两重作用：
+			1. 在启动文件下载任务前。若验证成功则可跳过文件下载任务。避免重复下载。
+			2. 在文件下载完成启动安装前。若验证成功即可调起安装任务。
+		- 默认实现特性：
+			- 支持MD5文件验证与apk包解析验证，二选一。
+			- 当下载后的文件不符合有效性验证要求时(如被DNS劫持等)，自动删除下载源文件。
+	
+	
+	
 
-**以上各种配置。除(更新接口api)以及(更新接口解析器)必须由用户提供外，其余的配置均含有默认实现，可根据需要进行替换配置**
 
 
 
