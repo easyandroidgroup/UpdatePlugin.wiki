@@ -8,7 +8,7 @@
 ```
 
 ### 接口
-[UpdateDownloadCB](https://github.com/yjfnypeu/UpdatePlugin/blob/master/updatepluginlib/src/main/java/org/lzh/framework/updatepluginlib/callback/UpdateDownloadCB.java)
+[UpdateDownloadCB](https://github.com/yjfnypeu/UpdatePlugin/blob/master/updatepluginlib/src/main/java/org/lzh/framework/updatepluginlib/base/DownloadCallback.java)
 
 ### 默认实现
 无
@@ -16,7 +16,7 @@
 ### 定制
 *此实现类主要用于给用户做轻提示通知。此处的通知不会影响到更新流程*
 ```java
-public class CallBack implements UpdateDownloadCB {
+public class CallBack implements DownloadCallback {
     @Override
     public void onUpdateStart() {
         // 下载更新包开始
