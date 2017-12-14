@@ -4,14 +4,14 @@
 ### 配置
 ```java
 [UpdateConfig.getConfig() / UpdateBuilder.create()]
-    .downloadDialogCreator(creator)
+    .setDownloadNotifier(notifier)
 ```
 
 ### 接口
-[DownloadCreator](https://github.com/yjfnypeu/UpdatePlugin/blob/master/updatepluginlib/src/main/java/org/lzh/framework/updatepluginlib/creator/DownloadCreator.java)
+[DownloadNotifier](https://github.com/yjfnypeu/UpdatePlugin/blob/master/updatepluginlib/src/main/java/org/lzh/framework/updatepluginlib/base/DownloadNotifier.java)
 
 ### 默认实现
-[DefaultNeedDownloadCreator](https://github.com/yjfnypeu/UpdatePlugin/blob/master/updatepluginlib/src/main/java/org/lzh/framework/updatepluginlib/creator/DefaultNeedDownloadCreator.java)
+[DefaultDownloadNotifier](https://github.com/yjfnypeu/UpdatePlugin/blob/master/updatepluginlib/src/main/java/org/lzh/framework/updatepluginlib/impl/DefaultDownloadNotifier.java)
 
 ### 定制
 ```java
