@@ -8,7 +8,7 @@
 		- [执行更新检查时的回调通知](https://github.com/yjfnypeu/UpdatePlugin/wiki/CheckCallback)
 		- [执行文件下载时的回调通知](https://github.com/yjfnypeu/UpdatePlugin/wiki/DownloadCallback)
 	- 界面通知
-		- [检查到有新版本需要下载新版本时的通知提醒](https://github.com/yjfnypeu/UpdatePlugin/wiki/CheckNotifier)
+		- [有新版本需要下载时的通知提醒](https://github.com/yjfnypeu/UpdatePlugin/wiki/CheckNotifier)
 		- [文件下载时进度通知提醒](https://github.com/yjfnypeu/UpdatePlugin/wiki/DownloadNotifier)
 		- [文件下载完成启动安装任务前的通知提醒](https://github.com/yjfnypeu/UpdatePlugin/wiki/InstallNotifier)
 	- 执行策略
