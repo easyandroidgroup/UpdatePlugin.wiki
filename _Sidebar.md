@@ -1,5 +1,6 @@
 - [更新配置说明](https://github.com/yjfnypeu/UpdatePlugin/wiki/Configurations-Explains)
 - [更新日志](https://github.com/yjfnypeu/UpdatePlugin/releases)
+- [FAQ](https://github.com/yjfnypeu/UpdatePlugin/wiki/FAQ)
 - 私人定制
 	- 网络任务
 		- [更新接口api网络访问任务](https://github.com/yjfnypeu/UpdatePlugin/wiki/CheckWorker)
