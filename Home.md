@@ -12,8 +12,9 @@ compile "com.github.yjfnypeu:UpdatePlugin:$LastestVersion"
 
 **初始化配置：**
 
+对于app更新配置。建议可放置于Application中进行配置。
+
 ```java
-// 建议在Application中进行配置。
 // UpdateConfig为全局配置。当在其他页面中。使用UpdateBuilder进行检查更新时。
 // 对于没传的参数，会默认使用UpdateConfig中的全局配置
 UpdateConfig.getConfig()
@@ -33,9 +34,17 @@ UpdateConfig.getConfig()
             })
 ```
 
+**启动后台更新**
+
+
+```java
+// time为重启间隔时间，即当检查失败或者当前无更新时。延迟time(毫秒)时间后进行更新任务重启。
+UpdateBuilder.create().checkForDaemon(time);
+```
+
 **启动更新**
 
-```
+```java
 // 可在任意线程进行调用
 UpdateBuilder.create().check();
 ```
