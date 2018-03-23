@@ -49,6 +49,9 @@ UpdatePlugin的配置有两种配置方式。即分别通过UpdateConfig或者Up
 		- 默认实现特性：
 			- 适配Android 7.0安装方案
 			- 对强制更新逻辑进行适配：若为强制更新。启动安装任务后强制退出当前应用
+			
+	- [后台任务重启策略](https://github.com/yjfnypeu/UpdatePlugin/wiki/RestartHandler)
+		- 作用：后台重启任务定制接口。此接口决定在什么条件下触发重启机制。
 - 数据支持
 	- [更新接口api](https://github.com/yjfnypeu/UpdatePlugin/wiki/CheckEntity)
 		- 作用：指定用于进行版本检查的api接口
