@@ -13,42 +13,49 @@ compile "com.github.yjfnypeu:UpdatePlugin:$LastestVersion"
 **初始化配置：**
 
 对于app更新配置。建议可放置于Application中进行配置。
-
-```java
-// UpdateConfig为全局配置。当在其他页面中。使用UpdateBuilder进行检查更新时。
-// 对于没传的参数，会默认使用UpdateConfig中的全局配置
+```
 UpdateConfig.getConfig()
-            // url 与 checkEntity方法可任选一种填写，且至少必填一种。
-            // 数据更新接口数据，此时默认为使用GET请求
-            .setUrl(url)
-            // 类似url方法。CheckEntity方法可填写url,params,method。可在此设置为使用post请求
-            .setCheckEntity(checkEntity)
-            // 必填：用于从数据更新接口获取的数据response中。解析出Update实例。以便框架内部处理
-            .setUpdateParser(new UpdateParser() {
-                @Override
-                public Update parse(String response) {
-                    // 此处根据上面url接口返回的数据response进行update类组装。框架内部会使用此
-                    // 组装的update实例判断是否需要更新以做进一步工作
-                    return update;
-                }
-            })
+		.setUrl(url)// 配置检查更新的API接口
+		.setUpdateParser(new UpdateParser() {
+			@Override
+			public void Update parse(String response) throws Exception {
+				// TODO 此处的response数据为上方检查更新接口所返回回来的数据。
+				// 需要在此对response数据进行解析，并创建出对应的update实体类数据
+				// 提供给框架内部进行使用
+				return update;
+			}
+		});
 ```
 
 **启动后台更新**
 
+后台更新任务主要是提供出来，采用后台轮询更新的机制，便于及时检查到新发布的APK进行版本更新
 
-```java
-// time为重启间隔时间，即当检查失败或者当前无更新时。延迟time(毫秒)时间后进行更新任务重启。
-UpdateBuilder.create().checkForDaemon(time);
+```
+UpdateBuilder task = UpdateBuilder.create()
+
+// 启动后台更新任务，retryTime为重启时间间隔，单位为秒。
+// 即通过此方法所启动的更新任务。将会在'无更新'，'更新失败'等条件下：
+// 延迟指定的时间间隔后，自动重新启动。
+task.checkForDaemon(retryTime);
+...
+// 可使用此方法，停止后台更新任务的重启机制。
+task.stopDaemon();
 ```
 
-**启动更新**
 
-```java
-// 可在任意线程进行调用
-UpdateBuilder.create().check();
+**启动普通更新**
+
 ```
+// 使用无参构造的create方法进行任务创建。将使用上面默认的UpdateConfig实例进行更新配置
+UpdateBuilder.create()
+	.check();// 启动更新任务
+```
+
+普通更新任务主要用于设置页中，由用户点击检查更新时所主动触发的更新任务。
 
 **首次使用的请先参考此处的[更新配置说明](https://github.com/yjfnypeu/UpdatePlugin/wiki/Configurations-Explains)**
 
 ***使用时若遇到问题。可以考虑通过关键字UpdatePluginLog进行日志过滤。辅助定位问题。***
+
+![](https://user-gold-cdn.xitu.io/2017/12/15/160593299aedddbe?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
