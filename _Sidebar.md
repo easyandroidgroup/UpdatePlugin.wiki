@@ -15,6 +15,7 @@
 	- 执行策略
 		- [更新策略](https://github.com/yjfnypeu/UpdatePlugin/wiki/UpdateStrategy)
 		- [安装策略](https://github.com/yjfnypeu/UpdatePlugin/wiki/InstallStrategy)
+		- [后台任务重启策略](https://github.com/yjfnypeu/UpdatePlugin/wiki/RestartHandler)
 	- 数据支持
 		- [更新接口api](https://github.com/yjfnypeu/UpdatePlugin/wiki/CheckEntity)
 		- [更新接口数据解析器](https://github.com/yjfnypeu/UpdatePlugin/wiki/UpdateParser)
