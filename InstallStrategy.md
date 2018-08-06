@@ -19,7 +19,7 @@
 
 ### 定制
 ```java
-public class CustomInstallStrategy implements InstallStrategy{
+public class CustomInstallStrategy extends InstallStrategy{
 
     @Override
     public void install(Context context, String filename, Update update) {
