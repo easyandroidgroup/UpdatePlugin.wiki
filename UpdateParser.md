@@ -15,7 +15,7 @@
 
 ### 定制
 ```java
-public class Parser implements UpdateParser {
+public class Parser extends UpdateParser {
   @Override
   public Update parse(String response) {
      /* 此处根据设置的检查更新接口的返回数据response解析出
