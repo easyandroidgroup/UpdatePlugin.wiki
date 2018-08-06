@@ -15,7 +15,7 @@
 
 ### 定制
 ```
-public class FileCreator extends ApkFileCreator {
+public class FileCreator extends FileCreator {
     @Override
     public File create(Update update) {
         // 在此提供一个File用于在下载apk时进行数据写入。
