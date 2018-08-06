@@ -15,7 +15,7 @@
 
 ### 定制
 ```java
-public class DefaultChecker implements UpdateChecker {
+public class DefaultChecker extends UpdateChecker {
     @Override
     public boolean check(Update update) {
         // 使用本地数据与update实体类数据进行比对。判断当前版本是否需要更新
