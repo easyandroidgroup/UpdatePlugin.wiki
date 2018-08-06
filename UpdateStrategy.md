@@ -19,7 +19,7 @@
 
 ### 定制
 ```java
-public class Strategy implements UpdateStrategy {
+public class Strategy extends UpdateStrategy {
     @Override
     public boolean isShowUpdateDialog(Update update) {
         // 在检查到有更新时，是否显示弹窗通知。
