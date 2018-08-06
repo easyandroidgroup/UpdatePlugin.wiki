@@ -22,7 +22,7 @@
 
 ### 定制
 ```java
-public class Checker implements FileChecker {
+public class Checker extends FileChecker {
     // 父类提供的数据。
     protected Update update;
     protected File file;
